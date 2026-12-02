@@ -831,6 +831,16 @@ showToast(snowEnabled ? 'Nieve navideña activada.' : 'Nieve navideña pausada.'
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 requestAnimationFrame(drawSnow);
+// Iniciar música cuando el usuario haga clic por primera vez
+document.addEventListener('click', function startMusic() {
+
+    const music = document.getElementById('bgMusic');
+
+    if (music) {
+        music.play().catch(function(){});
+    }
+
+}, { once: true });
 })();
 </script>
 </body>
