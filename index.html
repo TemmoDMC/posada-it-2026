@@ -3,1000 +3,1054 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Posada de IT 🎄💻 — Invitación Interactiva</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          keyframes: {
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-6px)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.88', filter: 'drop-shadow(0 0 8px rgba(16, 185, 129, 0.35))' },
-              '50%': { opacity: '1', filter: 'drop-shadow(0 0 18px rgba(251, 191, 36, 0.55))' },
-            },
-            blinkCursor: {
-              '0%, 49%': { opacity: '1' },
-              '50%, 100%': { opacity: '0' },
-            },
-          },
-          animation: {
-            floatSlow: 'floatSlow 4s ease-in-out infinite',
-            pulseGlow: 'pulseGlow 3s ease-in-out infinite',
-            blinkCursor: 'blinkCursor 1.1s infinite',
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>Posada de IT 🎄💻 | 04 de Diciembre</title>
   <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.35);
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --mono: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
       overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Fondo de cuadrícula estilo consola/matriz técnica */
-    .tech-grid {
-      background-image:
-        linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-
-    /* Serie de luces navideñas LED */
-    .string-lights {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 0 12px;
-      position: relative;
-    }
-
-    .string-lights::before {
-      content: '';
-      position: absolute;
-      top: 4px;
-      left: 16px;
-      right: 16px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(148, 163, 184, 0.2), rgba(148, 163, 184, 0.55), rgba(148, 163, 184, 0.2));
-      border-radius: 9999px;
-    }
-
-    .bulb {
-      position: relative;
-      width: 11px;
-      height: 16px;
-      border-radius: 50% 50% 45% 45%;
-      margin-top: 4px;
-      transition: transform 0.2s ease, opacity 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .bulb::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 6px;
-      height: 4px;
-      background: #334155;
-      border-radius: 2px 2px 0 0;
-    }
-
-    .lights-off .bulb {
-      opacity: 0.22;
-      box-shadow: none !important;
-      animation: none !important;
-    }
-
-    @keyframes bulbBlinkA {
-      0%, 100% { opacity: 1; transform: translateY(0) scale(1.06); }
-      50% { opacity: 0.45; transform: translateY(1px) scale(0.94); }
-    }
-
-    @keyframes bulbBlinkB {
-      0%, 100% { opacity: 0.45; transform: translateY(1px) scale(0.94); }
-      50% { opacity: 1; transform: translateY(0) scale(1.06); }
-    }
-
-    .lights-on .bulb-red {
-      background: #f87171;
-      box-shadow: 0 0 10px #ef4444, 0 0 20px rgba(239, 68, 68, 0.55);
-      animation: bulbBlinkA 1.6s infinite ease-in-out;
-    }
-
-    .lights-on .bulb-green {
-      background: #34d399;
-      box-shadow: 0 0 10px #10b981, 0 0 20px rgba(16, 185, 129, 0.55);
-      animation: bulbBlinkB 1.6s infinite ease-in-out;
-    }
-
-    .lights-on .bulb-gold {
-      background: #fcd34d;
-      box-shadow: 0 0 10px #fbbf24, 0 0 20px rgba(251, 191, 36, 0.55);
-      animation: bulbBlinkA 1.9s infinite ease-in-out;
-    }
-
-    .lights-on .bulb-cyan {
-      background: #67e8f9;
-      box-shadow: 0 0 10px #22d3ee, 0 0 20px rgba(34, 211, 238, 0.55);
-      animation: bulbBlinkB 1.9s infinite ease-in-out;
-    }
-
-    /* Canvas de nieve */
-    #snow-canvas {
+    #snowCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 30;
+      z-index: 1;
     }
 
-    /* Barra de desplazamiento estilizada para la lista de asistentes */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.6);
-      border-radius: 9999px;
+
+    /* Barra superior tipo terminal */
+    .terminal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(51, 65, 85, 0.85);
-      border-radius: 9999px;
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--green);
     }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(16, 185, 129, 0.6);
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.active {
+      border-color: var(--green);
+      color: #6ee7b7;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Serie de luces navideñas */
+    .lights-strip {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      transition: opacity 0.3s, box-shadow 0.3s;
+    }
+
+    .lights-on .bulb:nth-child(4n+1) {
+      background: #ef4444;
+      box-shadow: 0 0 12px #ef4444;
+      animation: blink 1.6s infinite alternate;
+    }
+    .lights-on .bulb:nth-child(4n+2) {
+      background: #f59e0b;
+      box-shadow: 0 0 12px #f59e0b;
+      animation: blink 1.6s 0.4s infinite alternate;
+    }
+    .lights-on .bulb:nth-child(4n+3) {
+      background: #10b981;
+      box-shadow: 0 0 12px #10b981;
+      animation: blink 1.6s 0.8s infinite alternate;
+    }
+    .lights-on .bulb:nth-child(4n+4) {
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+      animation: blink 1.6s 1.2s infinite alternate;
+    }
+
+    .lights-off .bulb {
+      background: #334155 !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.45; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Hero card */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0 0 18px 18px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    #clockStatus {
+      color: var(--muted);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .time-box {
+      background: rgba(10, 15, 28, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .time-val {
+      display: block;
+      font-family: var(--mono);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .time-box:nth-child(1) .time-val { color: var(--green); }
+    .time-box:nth-child(2) .time-val { color: var(--cyan); }
+    .time-box:nth-child(3) .time-val { color: var(--gold); }
+    .time-box:nth-child(4) .time-val { color: var(--red); }
+
+    .time-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Grid principal */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      color: var(--red);
+      font-size: 1rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .info-item {
+      background: rgba(10, 15, 28, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-item small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    .info-item strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      box-shadow: 0 8px 20px var(--green-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+    }
+
+    /* RSVP Form & Lista */
+    .rsvp-badge {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 15, 28, 0.9);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--green);
+    }
+
+    .attendees-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .refresh-btn {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .attendees-box {
+      margin-top: 10px;
+      min-height: 110px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: rgba(10, 15, 28, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .attendee-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .attendee-tag {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .status-msg {
+      color: var(--muted);
+    }
+
+    /* Consola Easter Egg */
+    .console-panel {
+      display: none;
+      margin-top: 20px;
+      background: #050811;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .console-panel.open {
+      display: block;
+    }
+
+    .console-output {
+      color: #a7f3d0;
+      min-height: 70px;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .console-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .console-input-row span {
+      color: var(--green);
+    }
+
+    .console-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 4px;
+      outline: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 tech-grid min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200">
+<body>
+  <canvas id="snowCanvas"></canvas>
 
-  <!-- Audio ambiental navideño -->
+  <!-- Audio de fondo -->
   <audio id="bgMusic" src="./to_town.mp3" loop preload="auto"></audio>
 
-  <!-- Lienzo animado para nieve -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <!-- Barra superior -->
+    <div class="terminal-bar">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span style="margin-left: 6px;">root@it-dept:~/posada-navidad.sh</span>
+      </div>
+      <div class="controls">
+        <button id="toggleMusicBtn" class="ctrl-btn" type="button">🎵 <span id="musicLabel">Música: OFF</span></button>
+        <button id="toggleSnowBtn" class="ctrl-btn active" type="button">❄️ <span id="snowLabel">Nieve: ON</span></button>
+        <button id="toggleLightsBtn" class="ctrl-btn active" type="button">💡 <span id="lightsLabel">Luces: ON</span></button>
+        <button id="toggleConsoleBtn" class="ctrl-btn" type="button">&gt;_ Consola</button>
+      </div>
+    </div>
 
-  <!-- Notificación flotante tipo toast -->
-  <div
-    id="toast-banner"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900/95 border border-emerald-500/50 text-slate-100 px-4 py-3 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3"
-  >
-    <span id="toast-icon" class="text-lg">✅</span>
-    <p id="toast-message" class="text-xs sm:text-sm font-medium leading-snug"></p>
-  </div>
+    <!-- Luces navideñas -->
+    <div id="lightsStrip" class="lights-strip lights-on" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
 
-  <!-- Contenedor principal centrado -->
-  <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <!-- Encabezado principal -->
+    <header class="hero-card">
+      <span class="badge">&lt;release&gt; EDICIÓN ESPECIAL DE FIN DE AÑO &lt;/release&gt;</span>
+      <h1>Posada de IT 🎄💻</h1>
+      <p class="subtitle">
+        Pongamos los servidores en modo piloto automático, cerremos los tickets pendientes y celebremos juntos el cierre de año. ¡Música, convivencia y espíritu navideño para todo el equipo de IT!
+      </p>
 
-    <!-- Barra superior de controles tipo ventana de terminal -->
-    <header class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-slate-900/85 border border-slate-800/90 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-lg">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="inline-flex h-3 w-3 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
-        <span class="inline-flex h-3 w-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
-        <span class="inline-flex h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-        <span class="font-mono text-xs sm:text-sm text-emerald-400 truncate ml-1">
-          root@it-dept:~/posada-navidad.sh
-        </span>
+      <div class="countdown-header">
+        <span>// CUENTA REGRESIVA PARA EL 04 DE DICIEMBRE · 7:00 PM</span>
+        <span id="clockStatus">Iniciando reloj...</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-        <!-- Toggle Música ON/OFF -->
-        <button
-          id="toggle-music-btn"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-mono font-medium bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-rose-300 border border-rose-500/30 transition flex items-center gap-1.5 cursor-pointer"
-          aria-pressed="false"
-        >
-          <span>🎵</span>
-          <span id="music-label">Música: OFF</span>
-        </button>
-
-        <!-- Toggle Nieve ON/OFF -->
-        <button
-          id="toggle-snow-btn"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-mono font-medium bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-cyan-300 border border-cyan-500/30 transition flex items-center gap-1.5 cursor-pointer"
-          aria-pressed="true"
-        >
-          <span>❄️</span>
-          <span id="snow-label">Nieve: ON</span>
-        </button>
-
-        <!-- Toggle Luces Navideñas ON/OFF -->
-        <button
-          id="toggle-lights-btn"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-mono font-medium bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 cursor-pointer"
-          aria-pressed="true"
-        >
-          <span>💡</span>
-          <span id="lights-label">Luces: ON</span>
-        </button>
-
-        <!-- Toggle Terminal Easter Egg -->
-        <button
-          id="toggle-terminal-btn"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-mono font-medium bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>&gt;_</span>
-          <span>Consola</span>
-        </button>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span id="cdDays" class="time-val">--</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span id="cdHours" class="time-val">--</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span id="cdMinutes" class="time-val">--</span>
+          <span class="time-label">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span id="cdSeconds" class="time-val">--</span>
+          <span class="time-label">Segundos</span>
+        </div>
       </div>
     </header>
 
-    <!-- Tarjeta principal de la invitación -->
-    <section class="relative bg-slate-900/90 border border-slate-800 rounded-3xl shadow-[0_20px_70px_rgba(0,0,0,0.65)] overflow-hidden backdrop-blur-xl">
+    <!-- Sección de detalles + asistencia -->
+    <main class="main-grid">
+      <!-- Tarjeta 01: Detalles -->
+      <section class="card">
+        <h2><span class="step-num">01.</span> Detalles del Evento</h2>
+        <ul class="info-list">
+          <li class="info-item">
+            <small>FECHA &amp; HORA</small>
+            <strong>Viernes 04 de Diciembre · 7:00 PM</strong>
+          </li>
+          <li class="info-item">
+            <small>SEDE</small>
+            <strong>Palapa Andy</strong>
+          </li>
+          <li class="info-item">
+            <small>DIRECCIÓN</small>
+            <strong>Bolívar 105, Col. San Antonio</strong>
+          </li>
+        </ul>
 
-      <!-- Serie de luces navideñas LED -->
-      <div id="holiday-lights" class="lights-on bg-slate-950/85 border-b border-slate-800/80 py-2">
-        <div class="string-lights">
-          <span class="bulb bulb-red"></span>
-          <span class="bulb bulb-gold"></span>
-          <span class="bulb bulb-green"></span>
-          <span class="bulb bulb-cyan"></span>
-          <span class="bulb bulb-red"></span>
-          <span class="bulb bulb-gold"></span>
-          <span class="bulb bulb-green"></span>
-          <span class="bulb bulb-cyan"></span>
-          <span class="bulb bulb-red"></span>
-          <span class="bulb bulb-gold"></span>
-          <span class="bulb bulb-green"></span>
-          <span class="bulb bulb-cyan"></span>
+        <a
+          class="btn btn-primary"
+          href="https://maps.app.goo.gl/DjaFSunNSHjqRKFZ8?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📍 Abrir ubicación en Google Maps
+        </a>
+
+        <button id="copyAddressBtn" class="btn btn-secondary" type="button">
+          📋 Copiar dirección
+        </button>
+
+        <button id="copyInviteBtn" class="btn btn-secondary" type="button">
+          💬 Copiar invitación para WhatsApp / Teams
+        </button>
+      </section>
+
+      <!-- Tarjeta 02: Lista de Asistencia -->
+      <section class="card">
+        <div class="card-title-row">
+          <h2><span class="step-num">02.</span> Lista de Asistencia</h2>
+          <span id="rsvpCounterBadge" class="rsvp-badge">🎄 0 confirmados</span>
         </div>
+        <p style="color: var(--muted); font-size: 0.9rem;">
+          Escribe tu nombre para registrarte en la lista oficial. Se guarda automáticamente sin abrir otra página.
+        </p>
+
+        <form id="rsvpForm">
+          <label class="field-label" for="guestNameInput">Tu nombre completo o apodo</label>
+          <input
+            id="guestNameInput"
+            class="text-input"
+            type="text"
+            placeholder="Ej. Carlos Mendoza"
+            maxlength="60"
+            required
+          />
+          <button id="submitRsvpBtn" class="btn btn-primary" type="submit">
+            🎄 Confirmar asistencia
+          </button>
+        </form>
+
+        <div class="attendees-header">
+          <span>Asistentes registrados</span>
+          <button id="refreshListBtn" class="refresh-btn" type="button">↻ Actualizar</button>
+        </div>
+
+        <div id="attendeesContainer" class="attendees-box">
+          <span class="status-msg">Cargando lista de confirmados...</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Consola interactiva -->
+    <section id="consolePanel" class="console-panel" aria-label="Consola interactiva">
+      <div id="consoleOutput" class="console-output">IT-Posada OS v2.6 — Escribe 'help' para ver comandos disponibles.</div>
+      <div class="console-input-row">
+        <span>$</span>
+        <input id="consoleInput" type="text" placeholder="help | ubicacion | horario | ping | clear" />
       </div>
-
-      <!-- Cabecera temática IT + Navidad -->
-      <div class="p-6 sm:p-8 lg:p-10 border-b border-slate-800/80 bg-gradient-to-br from-emerald-950/35 via-slate-900 to-rose-950/25">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
-              <span>&lt;release&gt;</span>
-              <span>EDICIÓN ESPECIAL DE FIN DE AÑO</span>
-              <span>&lt;/release&gt;</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white flex flex-wrap items-center gap-2.5">
-              <span>Posada de IT</span>
-              <span class="animate-floatSlow inline-block" aria-hidden="true">🎄💻</span>
-            </h1>
-
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Pongamos los servidores en modo piloto automático, cerremos los tickets pendientes y celebremos juntos el cierre de año. ¡Música, convivencia y espíritu navideño para todo el equipo de IT!
-            </p>
-          </div>
-
-          <!-- Arte SVG navideño-tecnológico -->
-          <div class="self-center md:self-auto shrink-0 bg-slate-950/85 border border-slate-800 rounded-2xl p-4 animate-pulseGlow">
-            <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Árbol navideño tecnológico">
-              <path d="M48 8L51.8 16.2L60.8 17.3L54.2 23.5L55.9 32.4L48 27.9L40.1 32.4L41.8 23.5L35.2 17.3L44.2 16.2L48 8Z" fill="#fbbf24" />
-              <path d="M48 24L24 50H72L48 24Z" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round" />
-              <path d="M48 39L19 69H77L48 39Z" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="2.2" stroke-linejoin="round" />
-              <rect x="42" y="69" width="12" height="10" rx="2" fill="#92400e" stroke="#f59e0b" stroke-width="1.5" />
-              <rect x="26" y="81" width="44" height="7" rx="3.5" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5" />
-              <circle cx="48" cy="46" r="3" fill="#f87171" />
-              <circle cx="38" cy="58" r="3" fill="#fcd34d" />
-              <circle cx="58" cy="58" r="3" fill="#67e8f9" />
-              <circle cx="48" cy="63" r="2.5" fill="#f472b6" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Cuenta regresiva interactiva -->
-        <div class="mt-6 pt-6 border-t border-slate-800/80">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">
-              // Cuenta regresiva para el 04 de diciembre · 7:00 pm
-            </span>
-            <span id="countdown-status" class="font-mono text-xs text-slate-400">
-              Sincronizando reloj...
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3 text-center">
-              <div id="cd-days" class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400">--</div>
-              <div class="text-xs text-slate-400 mt-0.5">Días</div>
-            </div>
-            <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3 text-center">
-              <div id="cd-hours" class="font-mono text-2xl sm:text-3xl font-bold text-cyan-400">--</div>
-              <div class="text-xs text-slate-400 mt-0.5">Horas</div>
-            </div>
-            <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3 text-center">
-              <div id="cd-minutes" class="font-mono text-2xl sm:text-3xl font-bold text-amber-400">--</div>
-              <div class="text-xs text-slate-400 mt-0.5">Minutos</div>
-            </div>
-            <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3 text-center">
-              <div id="cd-seconds" class="font-mono text-2xl sm:text-3xl font-bold text-rose-400">--</div>
-              <div class="text-xs text-slate-400 mt-0.5">Segundos</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cuerpo principal: Detalles + Consola Easter Egg (Izquierda) y RSVP en vivo con Google Sheets (Derecha) -->
-      <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-        <!-- Columna izquierda (7 columnas) -->
-        <div class="lg:col-span-7 space-y-6">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2 mb-4">
-              <span class="font-mono text-emerald-400">01.</span>
-              <span>Coordenadas del Evento</span>
-            </h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="bg-slate-950/75 border border-slate-800/90 rounded-2xl p-4">
-                <p class="font-mono text-xs text-emerald-400 mb-1">EVENTO</p>
-                <p class="font-semibold text-white text-base">Posada de IT</p>
-                <p class="text-xs text-slate-400 mt-1">Convivencia navideña del equipo</p>
-              </div>
-
-              <div class="bg-slate-950/75 border border-slate-800/90 rounded-2xl p-4">
-                <p class="font-mono text-xs text-amber-400 mb-1">DÍA</p>
-                <p class="font-semibold text-white text-base">04 de diciembre</p>
-                <p class="text-xs text-slate-400 mt-1">¡Aparta la fecha!</p>
-              </div>
-
-              <div class="bg-slate-950/75 border border-slate-800/90 rounded-2xl p-4">
-                <p class="font-mono text-xs text-cyan-400 mb-1">HORA</p>
-                <p class="font-semibold text-white text-base">7:00 pm</p>
-                <p class="text-xs text-slate-400 mt-1">19:00 hrs · Puntualidad</p>
-              </div>
-
-              <div class="bg-slate-950/75 border border-slate-800/90 rounded-2xl p-4">
-                <p class="font-mono text-xs text-rose-400 mb-1">LUGAR</p>
-                <p class="font-semibold text-white text-base">Palapa Andy</p>
-                <p class="text-xs text-slate-400 mt-1">Punto de reunión oficial</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dirección y botones de acción -->
-          <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-              <div>
-                <p class="font-mono text-xs text-emerald-400 mb-1">DIRECCIÓN</p>
-                <p id="event-address" class="text-white font-medium text-sm sm:text-base">
-                  Bolívar 105, Col. San Antonio
-                </p>
-              </div>
-              <button
-                id="copy-address-btn"
-                type="button"
-                class="self-start px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-emerald-300 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer shrink-0"
-              >
-                <span>📋</span>
-                <span>Copiar dirección</span>
-              </button>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-              <a
-                href="https://maps.app.goo.gl/DjaFSunNSHjqRKFZ8?g_st=ic"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-emerald-500/20 transition"
-              >
-                <span>🗺️</span>
-                <span>Abrir en Google Maps</span>
-                <span aria-hidden="true">↗️</span>
-              </a>
-
-              <button
-                id="copy-invite-btn"
-                type="button"
-                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-white border border-slate-700 transition cursor-pointer"
-              >
-                <span>📤</span>
-                <span>Copiar invitación</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Consola / Terminal interactiva Easter Egg -->
-          <div id="terminal-panel" class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-inner">
-            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 font-mono text-xs text-slate-400">
-              <span class="flex items-center gap-2">
-                <span class="text-emerald-400">●</span>
-                <span>it-xmas-terminal — escribe <strong class="text-cyan-300">help</strong></span>
-              </span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-cmd="help" class="quick-cmd px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">help</button>
-                <button type="button" data-cmd="dresscode" class="quick-cmd px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">dresscode</button>
-                <button type="button" data-cmd="sudo posada" class="quick-cmd px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 cursor-pointer">sudo posada</button>
-              </div>
-            </div>
-
-            <div id="terminal-output" class="p-4 font-mono text-xs text-slate-300 space-y-1.5 max-h-40 overflow-y-auto custom-scroll">
-              <p class="text-emerald-400">Bienvenido a PosadaOS v2026.12 — Escribe un comando abajo o usa los accesos rápidos.</p>
-            </div>
-
-            <form id="terminal-form" class="flex items-center gap-2 px-4 py-2.5 bg-slate-900/50 border-t border-slate-800/80 font-mono text-xs">
-              <span class="text-emerald-400 font-bold">$</span>
-              <input
-                id="terminal-input"
-                type="text"
-                autocomplete="off"
-                placeholder="help | ubicacion | dresscode | sudo posada | clear"
-                class="w-full bg-transparent text-slate-100 placeholder:text-slate-600 focus:outline-none"
-              />
-              <button type="submit" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 cursor-pointer">
-                Run
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Columna derecha: RSVP conectado a Google Apps Script sin salir de la página (5 columnas) -->
-        <div class="lg:col-span-5">
-          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6 h-full flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-2">
-                <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                  <span class="font-mono text-rose-400">02.</span>
-                  <span>Lista de Asistencia</span>
-                </h2>
-
-                <!-- Badge contador en tiempo real -->
-                <div class="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold">
-                  <span>👥</span>
-                  <span id="rsvp-total-count">0</span>
-                  <span>confirmados</span>
-                </div>
-              </div>
-
-              <p class="text-xs sm:text-sm text-slate-400 mb-5">
-                Escribe tu nombre para registrarte en la lista oficial. Se guarda automáticamente sin abrir otra página.
-              </p>
-
-              <!-- Formulario RSVP -->
-              <form id="rsvp-form" class="space-y-3.5">
-                <div>
-                  <label for="guest-name" class="block text-xs font-mono text-slate-300 mb-1.5">
-                    Tu nombre completo o apodo
-                  </label>
-                  <input
-                    id="guest-name"
-                    name="nombre"
-                    type="text"
-                    required
-                    maxlength="60"
-                    placeholder="Ej. Carlos Mendoza"
-                    class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-500 transition"
-                  />
-                </div>
-
-                <button
-                  id="rsvp-submit-btn"
-                  type="submit"
-                  class="w-full py-3 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span id="rsvp-btn-icon">🎄</span>
-                  <span id="rsvp-btn-text">Confirmar asistencia</span>
-                </button>
-              </form>
-            </div>
-
-            <!-- Lista de asistentes confirmados cargada desde Google Sheets -->
-            <div class="mt-6 pt-5 border-t border-slate-800/90 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-xs text-slate-300">Asistentes registrados</span>
-                <button
-                  id="refresh-rsvp-btn"
-                  type="button"
-                  title="Actualizar lista"
-                  class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800 transition flex items-center gap-1 cursor-pointer"
-                >
-                  <span id="refresh-icon">↻</span>
-                  <span>Actualizar</span>
-                </button>
-              </div>
-
-              <!-- Estado de carga / error / etiquetas de nombres -->
-              <div id="rsvp-list-container" class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-3.5 min-h-[150px] max-h-60 overflow-y-auto custom-scroll">
-                <p id="rsvp-status-msg" class="text-xs font-mono text-slate-400 animate-pulse">
-                  Cargando lista de confirmados...
-                </p>
-                <div id="rsvp-names-grid" class="flex flex-wrap gap-2 hidden"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pie de página -->
-      <footer class="px-6 sm:px-8 lg:px-10 py-4 bg-slate-950/90 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-400">
-        <span>Posada de IT · Palapa Andy · Bolívar 105, Col. San Antonio</span>
-        <span class="text-emerald-400">status: 200 OK — ¡Nos vemos ahí!<span class="animate-blinkCursor">_</span></span>
-      </footer>
     </section>
-  </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      // Endpoint oficial de Google Apps Script del usuario
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRVH-FalUlYkNfkAUdVSzqtkTRauTm8Pfn-tFtfo2lhKUiBgvbC4ZsB__tk2sw6s_Qbw/exec';
 
-      // Datos del evento
-      const EVENT_DETAILS = {
-        evento: 'Posada de IT',
-        dia: '04 de diciembre',
-        hora: '7:00 pm',
-        lugar: 'Palapa Andy',
-        direccion: 'Bolívar 105, Col. San Antonio',
-        ubicacion: 'https://maps.app.goo.gl/DjaFSunNSHjqRKFZ8?g_st=ic',
-      };
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg, icon) {
+        if (!toastEl) return;
+        toastEl.textContent = (icon ? icon + ' ' : '') + msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+      }
 
-      // =========================================================
-      // 1. NOTIFICACIONES TOAST Y PORTAPAPELES
-      // =========================================================
-      const toastBanner = document.getElementById('toast-banner');
-      const toastIcon = document.getElementById('toast-icon');
-      const toastMessage = document.getElementById('toast-message');
-      let toastTimeout = null;
+      // 1. MÚSICA DE FONDO
+      const music = document.getElementById('bgMusic');
+      const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+      const musicLabel = document.getElementById('musicLabel');
+      let isPlaying = false;
 
-      function showToast(message, icon = '✅') {
-        try {
-          toastIcon.textContent = icon;
-          toastMessage.textContent = message;
-          toastBanner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-          toastBanner.classList.add('translate-y-0', 'opacity-100');
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (musicLabel) musicLabel.textContent = playing ? 'Música: ON' : 'Música: OFF';
+        if (toggleMusicBtn) toggleMusicBtn.classList.toggle('active', playing);
+      }
 
-          if (toastTimeout) clearTimeout(toastTimeout);
-          toastTimeout = setTimeout(() => {
-            toastBanner.classList.remove('translate-y-0', 'opacity-100');
-            toastBanner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-          }, 3400);
-        } catch (err) {
-          console.error('Error al mostrar toast:', err);
+      function playMusic() {
+        if (!music) return;
+        music.volume = 0.55;
+        const promise = music.play();
+        if (promise !== undefined) {
+          promise
+            .then(() => {
+              updateMusicUI(true);
+            })
+            .catch((err) => {
+              console.warn('No se pudo reproducir el audio automáticamente:', err);
+              updateMusicUI(false);
+            });
         }
       }
 
-      function copyToClipboard(text, successMsg) {
-        try {
-          const tempTextarea = document.createElement('textarea');
-          tempTextarea.value = text;
-          tempTextarea.setAttribute('readonly', '');
-          tempTextarea.style.position = 'fixed';
-          tempTextarea.style.left = '-9999px';
-          document.body.appendChild(tempTextarea);
-          tempTextarea.select();
-          tempTextarea.setSelectionRange(0, tempTextarea.value.length);
-
-          const copied = document.execCommand('copy');
-          document.body.removeChild(tempTextarea);
-
-          if (copied) {
-            showToast(successMsg, '📋');
+      if (toggleMusicBtn) {
+        toggleMusicBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!music) return;
+          if (music.paused) {
+            playMusic();
+            showToast('Música navideña activada.', '🎵');
           } else {
-            showToast('No se pudo copiar automáticamente.', '⚠️');
+            music.pause();
+            updateMusicUI(false);
+            showToast('Música pausada.', '🔇');
           }
-        } catch (err) {
-          console.error('Error al copiar:', err);
-          showToast('Error al copiar al portapapeles.', '⚠️');
-        }
-      }
-
-      document.getElementById('copy-address-btn').addEventListener('click', () => {
-        copyToClipboard(EVENT_DETAILS.direccion, 'Dirección copiada: Bolívar 105, Col. San Antonio');
-      });
-
-      document.getElementById('copy-invite-btn').addEventListener('click', () => {
-        const inviteText = [
-          🎄💻 ¡${EVENT_DETAILS.evento}!,
-          📅 Día: ${EVENT_DETAILS.dia},
-          🕖 Hora: ${EVENT_DETAILS.hora},
-          📍 Lugar: ${EVENT_DETAILS.lugar},
-          🏠 Dirección: ${EVENT_DETAILS.direccion},
-          🗺️ Ubicación: ${EVENT_DETAILS.ubicacion},
-        ].join('\n');
-
-        copyToClipboard(inviteText, 'Invitación copiada lista para WhatsApp o Teams.');
-      });
-
-      // =========================================================
-      // 2. AUDIO DE FONDO (#bgMusic -> ./to_town.mp3)
-      // =========================================================
-      const bgMusic = document.getElementById('bgMusic');
-      const toggleMusicBtn = document.getElementById('toggle-music-btn');
-      const musicLabel = document.getElementById('music-label');
-
-      function updateMusicUI(isPlaying) {
-        toggleMusicBtn.setAttribute('aria-pressed', String(isPlaying));
-        musicLabel.textContent = isPlaying ? 'Música: ON' : 'Música: OFF';
-      }
-
-      if (bgMusic) {
-        bgMusic.volume = 0.5;
-        bgMusic.addEventListener('play', () => updateMusicUI(true));
-        bgMusic.addEventListener('pause', () => updateMusicUI(false));
-        bgMusic.addEventListener('error', () => {
-          console.error('Error cargando ./to_town.mp3:', bgMusic.error);
-          updateMusicUI(false);
         });
       }
 
-      // Reproducción automática en el primer clic del usuario en la página
-      document.addEventListener('click', function startMusic(event) {
-        if (toggleMusicBtn && toggleMusicBtn.contains(event.target)) return;
-        const music = document.getElementById('bgMusic');
+      // Intenta iniciar música en el primer clic del usuario en la página
+      document.addEventListener('click', function firstInteraction() {
         if (music && music.paused) {
-          music.play().catch((err) => {
-            console.error('No se pudo reproducir el audio automáticamente:', err);
-          });
+          playMusic();
         }
       }, { once: true });
 
-      // Botón manual Música: ON/OFF
-      toggleMusicBtn.addEventListener('click', () => {
-        if (!bgMusic) return;
-        if (bgMusic.paused) {
-          bgMusic.play()
-            .then(() => showToast('Música navideña activada.', '🎵'))
-            .catch((err) => {
-              console.error('Error al reproducir #bgMusic:', err);
-              showToast('No se pudo reproducir ./to_town.mp3.', '⚠️');
-            });
-        } else {
-          bgMusic.pause();
-          showToast('Música navideña pausada.', '🔇');
-        }
-      });
+      // 2. CUENTA REGRESIVA (04 de Diciembre, 7:00 PM)
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const clockStatus = document.getElementById('clockStatus');
 
-      // =========================================================
-      // 3. LUCES NAVIDEÑAS Y NIEVE EN CANVAS
-      // =========================================================
-      const lightsContainer = document.getElementById('holiday-lights');
-      const toggleLightsBtn = document.getElementById('toggle-lights-btn');
-      const lightsLabel = document.getElementById('lights-label');
-      let lightsOn = true;
-
-      toggleLightsBtn.addEventListener('click', () => {
-        lightsOn = !lightsOn;
-        lightsContainer.classList.toggle('lights-on', lightsOn);
-        lightsContainer.classList.toggle('lights-off', !lightsOn);
-        toggleLightsBtn.setAttribute('aria-pressed', String(lightsOn));
-        lightsLabel.textContent = lightsOn ? 'Luces: ON' : 'Luces: OFF';
-        showToast(lightsOn ? 'Luces navideñas encendidas.' : 'Luces navideñas apagadas.', '💡');
-      });
-
-      const canvas = document.getElementById('snow-canvas');
-      const ctx = canvas.getContext('2d');
-      const toggleSnowBtn = document.getElementById('toggle-snow-btn');
-      const snowLabel = document.getElementById('snow-label');
-      let snowEnabled = true;
-      let snowflakes = [];
-
-      function createFlake() {
-        return {
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          r: Math.random() * 2.8 + 1.1,
-          speedY: Math.random() * 1.1 + 0.45,
-          drift: Math.random() * 0.6 - 0.3,
-          opacity: Math.random() * 0.55 + 0.2,
-        };
-      }
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const targetCount = Math.min(85, Math.max(28, Math.floor(window.innerWidth / 20)));
-        if (snowflakes.length === 0) {
-          snowflakes = Array.from({ length: targetCount }, () => createFlake());
-        }
-      }
-
-      function drawSnow() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (!snowEnabled) {
-          requestAnimationFrame(drawSnow);
-          return;
-        }
-
-        for (let i = 0; i < snowflakes.length; i++) {
-          const flake = snowflakes[i];
-          flake.y += flake.speedY;
-          flake.x += flake.drift + Math.sin(flake.y * 0.015) * 0.25;
-
-          if (flake.y > canvas.height) {
-            flake.y = -6;
-            flake.x = Math.random() * canvas.width;
-          }
-          if (flake.x > canvas.width) flake.x = 0;
-          if (flake.x < 0) flake.x = canvas.width;
-
-          ctx.beginPath();
-          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-          ctx.fillStyle = rgba(226, 232, 240, ${flake.opacity});
-          ctx.fill();
-        }
-
-        requestAnimationFrame(drawSnow);
-      }
-
-      toggleSnowBtn.addEventListener('click', () => {
-        snowEnabled = !snowEnabled;
-        toggleSnowBtn.setAttribute('aria-pressed', String(snowEnabled));
-        snowLabel.textContent = snowEnabled ? 'Nieve: ON' : 'Nieve: OFF';
-        showToast(snowEnabled ? 'Nieve navideña activada.' : 'Nieve navideña pausada.', '❄️');
-      });
-
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      requestAnimationFrame(drawSnow);
-
-      // =========================================================
-      // 4. CUENTA REGRESIVA AL 04 DE DICIEMBRE A LAS 7:00 PM
-      // =========================================================
-      const cdDays = document.getElementById('cd-days');
-      const cdHours = document.getElementById('cd-hours');
-      const cdMinutes = document.getElementById('cd-minutes');
-      const cdSeconds = document.getElementById('cd-seconds');
-      const cdStatus = document.getElementById('countdown-status');
-
-      function getTargetEventDate() {
+      function getTargetDate() {
         const now = new Date();
-        const year = now.getFullYear();
-        let target = new Date(year, 11, 4, 19, 0, 0, 0); // 04 de diciembre, 19:00 hrs
-        if (now.getTime() > target.getTime() + 5 * 60 * 60 * 1000) {
-          target = new Date(year + 1, 11, 4, 19, 0, 0, 0);
+        let year = now.getFullYear();
+        let target = new Date(year, 11, 4, 19, 0, 0); // Mes 11 = Diciembre
+        if (now.getTime() > target.getTime() + 6 * 3600 * 1000) {
+          target = new Date(year + 1, 11, 4, 19, 0, 0);
         }
         return target;
       }
 
-      const targetDate = getTargetEventDate();
+      const targetDate = getTargetDate();
 
       function updateCountdown() {
         const now = new Date();
         const diff = targetDate.getTime() - now.getTime();
 
-        if (diff <= 0 && diff > -5 * 60 * 60 * 1000) {
+        if (diff <= 0) {
           cdDays.textContent = '00';
           cdHours.textContent = '00';
           cdMinutes.textContent = '00';
           cdSeconds.textContent = '00';
-          cdStatus.textContent = '¡La Posada de IT está sucediendo ahora en Palapa Andy!';
+          if (clockStatus) clockStatus.textContent = '¡La Posada de IT está en curso! 🎉';
           return;
         }
 
-        const safeDiff = Math.max(0, diff);
-        const days = Math.floor(safeDiff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((safeDiff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((safeDiff / (1000 * 60)) % 60);
-        const seconds = Math.floor((safeDiff / 1000) % 60);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
         cdDays.textContent = String(days).padStart(2, '0');
         cdHours.textContent = String(hours).padStart(2, '0');
         cdMinutes.textContent = String(minutes).padStart(2, '0');
         cdSeconds.textContent = String(seconds).padStart(2, '0');
-        cdStatus.textContent = Destino: 04 dic ${targetDate.getFullYear()} · 7:00 pm;
+        if (clockStatus) clockStatus.textContent = 'Reloj sincronizado';
       }
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // =========================================================
-      // 5. CONSOLA INTERACTIVA EASTER EGG
-      // =========================================================
-      const terminalPanel = document.getElementById('terminal-panel');
-      const toggleTerminalBtn = document.getElementById('toggle-terminal-btn');
-      const terminalOutput = document.getElementById('terminal-output');
-      const terminalForm = document.getElementById('terminal-form');
-      const terminalInput = document.getElementById('terminal-input');
+      // 3. LISTA DE ASISTENCIA (GOOGLE APPS SCRIPT)
+      const rsvpForm = document.getElementById('rsvpForm');
+      const guestNameInput = document.getElementById('guestNameInput');
+      const submitRsvpBtn = document.getElementById('submitRsvpBtn');
+      const attendeesContainer = document.getElementById('attendeesContainer');
+      const rsvpCounterBadge = document.getElementById('rsvpCounterBadge');
+      const refreshListBtn = document.getElementById('refreshListBtn');
 
-      toggleTerminalBtn.addEventListener('click', () => {
-        terminalPanel.classList.toggle('hidden');
-        if (!terminalPanel.classList.contains('hidden')) {
-          terminalInput.focus();
+      function renderAttendees(nombres) {
+        const list = Array.isArray(nombres) ? nombres : [];
+        rsvpCounterBadge.textContent = `🎄 ${list.length} confirmado${list.length === 1 ? '' : 's'}`;
+
+        if (list.length === 0) {
+          attendeesContainer.innerHTML = '<span class="status-msg">Aún no hay confirmados. ¡Sé el primero en apuntarte!</span>';
+          return;
         }
-      });
 
-      function appendTerminalLine(htmlContent) {
-        const p = document.createElement('p');
-        p.innerHTML = htmlContent;
-        terminalOutput.appendChild(p);
-        terminalOutput.scrollTop = terminalOutput.scrollHeight;
-      }
+        const tagsWrapper = document.createElement('div');
+        tagsWrapper.className = 'attendee-tags';
 
-      function executeCommand(rawCmd) {
-        const cmd = rawCmd.trim().toLowerCase();
-        if (!cmd) return;
-
-        appendTerminalLine(<span class="text-cyan-400">$</span> ${rawCmd.replace(/</g, '&lt;')});
-
-        switch (cmd) {
-          case 'help':
-            appendTerminalLine('<span class="text-slate-400">Comandos disponibles:</span> <span class="text-emerald-300">ubicacion</span>, <span class="text-emerald-300">dresscode</span>, <span class="text-emerald-300">sudo posada</span>, <span class="text-emerald-300">clear</span>');
-            break;
-          case 'ubicacion':
-            appendTerminalLine('📍 <span class="text-amber-300">Palapa Andy</span> — Bolívar 105, Col. San Antonio (04 dic · 7:00 pm)');
-            break;
-          case 'dresscode':
-            appendTerminalLine('🧥 Casual festivo, ugly sweater navideño o tu playera favorita de IT. ¡Prohibido llevar laptops de guardia!');
-            break;
-          case 'sudo posada':
-            appendTerminalLine('🎄 <span class="text-emerald-400">[ACCESS GRANTED]</span> Desplegando ponche, cena y buena compañía en producción...');
-            break;
-          case 'clear':
-            terminalOutput.innerHTML = '';
-            break;
-          default:
-            appendTerminalLine(<span class="text-rose-400">Comando no reconocido:</span> "${cmd}". Escribe <span class="text-cyan-300">help</span>.);
-        }
-      }
-
-      terminalForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        executeCommand(terminalInput.value);
-        terminalInput.value = '';
-      });
-
-      document.querySelectorAll('.quick-cmd').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const cmd = btn.getAttribute('data-cmd') || 'help';
-          executeCommand(cmd);
+        list.forEach((name) => {
+          const span = document.createElement('span');
+          span.className = 'attendee-tag';
+          span.textContent = '✓ ' + String(name);
+          tagsWrapper.appendChild(span);
         });
-      });
 
-      // =========================================================
-      // 6. RSVP CONECTADO A GOOGLE APPS SCRIPT (SIN ABRIR PESTAÑAS)
-      // =========================================================
-      const rsvpTotalCount = document.getElementById('rsvp-total-count');
-      const rsvpForm = document.getElementById('rsvp-form');
-      const guestNameInput = document.getElementById('guest-name');
-      const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
-      const rsvpBtnIcon = document.getElementById('rsvp-btn-icon');
-      const rsvpBtnText = document.getElementById('rsvp-btn-text');
-      const refreshRsvpBtn = document.getElementById('refresh-rsvp-btn');
-      const refreshIcon = document.getElementById('refresh-icon');
-      const rsvpStatusMsg = document.getElementById('rsvp-status-msg');
-      const rsvpNamesGrid = document.getElementById('rsvp-names-grid');
-
-      function renderAttendees(data) {
-        const nombres = Array.isArray(data && data.nombres) ? data.nombres : [];
-        const total = typeof (data && data.total) === 'number' ? data.total : nombres.length;
-
-        rsvpTotalCount.textContent = String(total);
-
-        if (nombres.length === 0) {
-          rsvpNamesGrid.classList.add('hidden');
-          rsvpStatusMsg.classList.remove('hidden', 'animate-pulse', 'text-rose-400');
-          rsvpStatusMsg.classList.add('text-slate-400');
-          rsvpStatusMsg.textContent = 'Aún no hay confirmados. ¡Sé el primero en apuntarte!';
-          return;
-        }
-
-        rsvpStatusMsg.classList.add('hidden');
-        rsvpNamesGrid.classList.remove('hidden');
-
-        // Mostrar los más recientes primero
-        const orderedNames = [...nombres].reverse();
-        rsvpNamesGrid.innerHTML = orderedNames
-          .map((rawName) => {
-            const safeName = String(rawName)
-              .replace(/&/g, '&amp;')
-              .replace(/</g, '&lt;')
-              .replace(/>/g, '&gt;');
-
-            return `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-emerald-500/30 text-xs font-medium text-slate-100 shadow-sm">
-                <span class="text-emerald-400">✓</span>
-                <span>${safeName}</span>
-              </span>
-            `;
-          })
-          .join('');
+        attendeesContainer.innerHTML = '';
+        attendeesContainer.appendChild(tagsWrapper);
       }
 
-      async function fetchAttendees(showFeedback = false) {
+      async function loadAttendees() {
         try {
-          refreshIcon.classList.add('animate-spin');
-          const response = await fetch(SCRIPT_URL, {
+          const url = SCRIPT_URL + '?t=' + Date.now();
+          const response = await fetch(url, {
             method: 'GET',
-            redirect: 'follow',
+            redirect: 'follow'
           });
-
-          if (!response.ok) {
-            throw new Error(HTTP ${response.status});
-          }
-
+          if (!response.ok) throw new Error('HTTP ' + response.status);
           const data = await response.json();
-          renderAttendees(data);
-
-          if (showFeedback) {
-            showToast('Lista de asistentes actualizada.', '🔄');
-          }
+          const nombres = data.nombres || data.names || [];
+          renderAttendees(nombres);
         } catch (err) {
-          console.error('Error al obtener asistentes desde Google Sheets:', err);
-          rsvpStatusMsg.classList.remove('hidden', 'animate-pulse', 'text-slate-400');
-          rsvpStatusMsg.classList.add('text-rose-400');
-          rsvpStatusMsg.textContent = 'No se pudo cargar la lista en este momento. Intenta actualizar.';
-        } finally {
-          refreshIcon.classList.remove('animate-spin');
+          console.error('Error al cargar asistentes:', err);
+          attendeesContainer.innerHTML =
+            '<span class="status-msg">No se pudo leer la lista automáticamente. Verifica que el Apps Script tenga acceso para "Cualquier persona".</span>';
         }
       }
 
-      function setSubmittingState(isSubmitting) {
-        rsvpSubmitBtn.disabled = isSubmitting;
-        guestNameInput.disabled = isSubmitting;
-        rsvpBtnIcon.textContent = isSubmitting ? '⏳' : '🎄';
-        rsvpBtnText.textContent = isSubmitting ? 'Registrando en lista...' : 'Confirmar asistencia';
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nombre = (guestNameInput.value || '').trim();
+          if (!nombre) return;
+
+          submitRsvpBtn.disabled = true;
+          submitRsvpBtn.textContent = 'Guardando...';
+
+          try {
+            // Se envía como text/plain para evitar preflight CORS en Google Apps Script
+            const response = await fetch(SCRIPT_URL, {
+              method: 'POST',
+              redirect: 'follow',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+              },
+              body: JSON.stringify({ nombre: nombre })
+            });
+
+            guestNameInput.value = '';
+            showToast(`¡Asistencia confirmada para ${nombre}!`, '🎄');
+
+            if (response.ok) {
+              try {
+                const data = await response.json();
+                if (data && (data.nombres || data.names)) {
+                  renderAttendees(data.nombres || data.names);
+                } else {
+                  await loadAttendees();
+                }
+              } catch (_) {
+                await loadAttendees();
+              }
+            } else {
+              await loadAttendees();
+            }
+          } catch (err) {
+            console.error('Error al guardar asistencia:', err);
+            showToast('Se envió el registro; actualizando lista...', '⏳');
+            setTimeout(loadAttendees, 1200);
+          } finally {
+            submitRsvpBtn.disabled = false;
+            submitRsvpBtn.textContent = '🎄 Confirmar asistencia';
+          }
+        });
       }
 
-      rsvpForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const nombre = guestNameInput.value.trim();
+      if (refreshListBtn) {
+        refreshListBtn.addEventListener('click', () => {
+          attendeesContainer.innerHTML = '<span class="status-msg">Actualizando lista...</span>';
+          loadAttendees();
+        });
+      }
 
-        if (!nombre) {
-          showToast('Por favor escribe tu nombre para confirmar.', '⚠️');
-          guestNameInput.focus();
-          return;
-        }
+      loadAttendees();
 
-        setSubmittingState(true);
+      // 4. BOTONES DE COPIAR
+      const copyAddressBtn = document.getElementById('copyAddressBtn');
+      const copyInviteBtn = document.getElementById('copyInviteBtn');
 
-        try {
-          // text/plain evita preflight CORS en Google Apps Script mientras e.postData.contents recibe el JSON
-          const response = await fetch(SCRIPT_URL, {
-            method: 'POST',
-            redirect: 'follow',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8',
-            },
-            body: JSON.stringify({ nombre }),
-          });
-
-          if (!response.ok) {
-            throw new Error(HTTP ${response.status});
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', async () => {
+          const address = 'Palapa Andy — Bolívar 105, Col. San Antonio';
+          try {
+            await navigator.clipboard.writeText(address);
+            showToast('Dirección copiada al portapapeles.', '📋');
+          } catch (_) {
+            showToast(address, '📍');
           }
+        });
+      }
 
-          const data = await response.json();
-          renderAttendees(data);
-          guestNameInput.value = '';
-          showToast(¡Confirmado, ${nombre}! Ya apareces en la lista., '🎉');
-        } catch (err) {
-          console.error('Error al registrar confirmación en Google Sheets:', err);
-          // Fallback: intentar refrescar lista por si el POST sí escribió en la hoja
-          await fetchAttendees(false);
-          showToast('Se envió tu confirmación. Verifica tu nombre en la lista.', '✅');
-          guestNameInput.value = '';
-        } finally {
-          setSubmittingState(false);
+      if (copyInviteBtn) {
+        copyInviteBtn.addEventListener('click', async () => {
+          const inviteText =
+            '🎄💻 ¡Posada de IT!\n' +
+            '📅 Día: 04 de diciembre\n' +
+            '🕖 Hora: 7:00 pm\n' +
+            '📍 Lugar: Palapa Andy — Bolívar 105, Col. San Antonio\n' +
+            '🗺️ Ubicación: https://maps.app.goo.gl/DjaFSunNSHjqRKFZ8?g_st=ic\n' +
+            '✨ Confirma tu asistencia aquí: ' + window.location.href;
+          try {
+            await navigator.clipboard.writeText(inviteText);
+            showToast('Invitación lista para pegar en WhatsApp o Teams.', '💬');
+          } catch (_) {
+            showToast('No se pudo copiar automáticamente.', '⚠️');
+          }
+        });
+      }
+
+      // 5. LUCES Y CONSOLA INTERACTIVA
+      const toggleLightsBtn = document.getElementById('toggleLightsBtn');
+      const lightsLabel = document.getElementById('lightsLabel');
+      const lightsStrip = document.getElementById('lightsStrip');
+      let lightsOn = true;
+
+      if (toggleLightsBtn) {
+        toggleLightsBtn.addEventListener('click', () => {
+          lightsOn = !lightsOn;
+          lightsLabel.textContent = lightsOn ? 'Luces: ON' : 'Luces: OFF';
+          toggleLightsBtn.classList.toggle('active', lightsOn);
+          lightsStrip.classList.toggle('lights-on', lightsOn);
+          lightsStrip.classList.toggle('lights-off', !lightsOn);
+        });
+      }
+
+      const toggleConsoleBtn = document.getElementById('toggleConsoleBtn');
+      const consolePanel = document.getElementById('consolePanel');
+      const consoleInput = document.getElementById('consoleInput');
+      const consoleOutput = document.getElementById('consoleOutput');
+
+      if (toggleConsoleBtn) {
+        toggleConsoleBtn.addEventListener('click', () => {
+          consolePanel.classList.toggle('open');
+          toggleConsoleBtn.classList.toggle('active', consolePanel.classList.contains('open'));
+          if (consolePanel.classList.contains('open')) consoleInput.focus();
+        });
+      }
+
+      if (consoleInput) {
+        consoleInput.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const cmd = consoleInput.value.trim().toLowerCase();
+          consoleInput.value = '';
+          if (!cmd) return;
+
+          let reply = '';
+          if (cmd === 'help') {
+            reply = 'Comandos: help, ubicacion, horario, ping, clear';
+          } else if (cmd === 'ubicacion') {
+            reply = 'Palapa Andy — Bolívar 105, Col. San Antonio';
+          } else if (cmd === 'horario') {
+            reply = '04 de Diciembre a las 7:00 PM';
+          } else if (cmd === 'ping') {
+            reply = 'PONG 🎄 ¡Espíritu navideño al 100%!';
+          } else if (cmd === 'clear') {
+            consoleOutput.textContent = '';
+            return;
+          } else {
+            reply = `Comando no reconocido: '${cmd}'. Escribe 'help'.`;
+          }
+          consoleOutput.textContent += `\n$ ${cmd}\n${reply}`;
+          consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        });
+      }
+
+      // 6. NIEVE ANIMADA EN CANVAS
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      const toggleSnowBtn = document.getElementById('toggleSnowBtn');
+      const snowLabel = document.getElementById('snowLabel');
+      let snowEnabled = true;
+      let flakes = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(110, Math.floor(canvas.width / 12));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.6 + 1,
+          speedY: Math.random() * 1.1 + 0.4,
+          speedX: (Math.random() - 0.5) * 0.6,
+          opacity: Math.random() * 0.6 + 0.25
+        }));
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (snowEnabled) {
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.y += f.speedY;
+            f.x += f.speedX;
+            if (f.y > canvas.height) {
+              f.y = -5;
+              f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(226, 232, 240, ${f.opacity})`;
+            ctx.fill();
+          }
         }
-      });
+        requestAnimationFrame(drawSnow);
+      }
 
-      refreshRsvpBtn.addEventListener('click', () => {
-        fetchAttendees(true);
-      });
+      if (toggleSnowBtn) {
+        toggleSnowBtn.addEventListener('click', () => {
+          snowEnabled = !snowEnabled;
+          snowLabel.textContent = snowEnabled ? 'Nieve: ON' : 'Nieve: OFF';
+          toggleSnowBtn.classList.toggle('active', snowEnabled);
+          showToast(snowEnabled ? 'Nieve navideña activada.' : 'Nieve navideña pausada.', '❄️');
+        });
+      }
 
-      // Cargar la lista inicial al abrir la invitación
-      document.addEventListener('DOMContentLoaded', () => {
-        fetchAttendees(false);
-      });
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(drawSnow);
     })();
   </script>
 </body>
