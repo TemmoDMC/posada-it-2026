@@ -570,7 +570,7 @@
     <!-- Encabezado principal -->
     <header class="hero-card">
       <span class="badge">&lt;release&gt; EDICIÓN ESPECIAL DE FIN DE AÑO &lt;/release&gt;</span>
-      <h1>Posada de IT 🎄💻</h1>
+      <h1>Posada v2026.12 🎄💻</h1>
       <p class="subtitle">
         Pongamos los servidores en modo piloto automático, cerremos los tickets pendientes y celebremos juntos el cierre de año. ¡Música, convivencia y espíritu navideño para todo el equipo de IT!
       </p>
@@ -645,16 +645,16 @@
           <span id="rsvpCounterBadge" class="rsvp-badge">🎄 0 confirmados</span>
         </div>
         <p style="color: var(--muted); font-size: 0.9rem;">
-          Escribe tu nombre para registrarte en la lista oficial. Se guarda automáticamente sin abrir otra página.
+          Escribe tu nombre para registrarte en la lista oficial y preparate para las sorpresas que tiene para ti Santa!
         </p>
 
         <form id="rsvpForm">
-          <label class="field-label" for="guestNameInput">Tu nombre completo o apodo</label>
+          <label class="field-label" for="guestNameInput">Tu nombre completo o Usuario (Y contraseña) </label>
           <input
             id="guestNameInput"
             class="text-input"
             type="text"
-            placeholder="Ej. Carlos Mendoza"
+            placeholder="Ej. Armando Elpino"
             maxlength="60"
             required
           />
@@ -751,7 +751,7 @@
         }
       }, { once: true });
 
-      // 2. CUENTA REGRESIVA (04 de Diciembre, 7:00 PM)
+      // 2. CUENTA REGRESIVA PARA PEDIR POSADA (ESPERO QUE SI ABRAN) (04 de Diciembre, 7:00 PM)
       const cdDays = document.getElementById('cdDays');
       const cdHours = document.getElementById('cdHours');
       const cdMinutes = document.getElementById('cdMinutes');
@@ -987,7 +987,7 @@
             consoleOutput.textContent = '';
             return;
           } else {
-            reply = `Comando no reconocido: '${cmd}'. Escribe 'help'.`;
+            reply = `Comando no reconocido, ticket asignado de castigo (aprende a escribir): '${cmd}'. Escribe 'help'.`;
           }
           consoleOutput.textContent += `\n$ ${cmd}\n${reply}`;
           consoleOutput.scrollTop = consoleOutput.scrollHeight;
